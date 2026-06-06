@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Urja Pulse | Energy News Hub & Grid Monitor</title>
+    <style>
+        /* Theme Setup: White, Corporate Blue, and Flag Crimson Red */
+        :root {
+            --primary-blue: #0A369D;   /* Dark Blue */
+            --accent-red: #DC143C;     /* Crimson Red */
+            --pure-white: #FFFFFF;     /* Base White */
+            --light-slate: #F1F5F9;    /* Clean Container Background */
+            --text-dark: #0F172A;      /* Deep Slate for text */
+            --border-muted: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #FAFAFA;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Top Brand Header */
+        header {
+            background-color: var(--pure-white);
+            border-top: 6px solid var(--accent-red);
+            border-bottom: 1px solid var(--border-muted);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo-block h1 {
+            color: var(--primary-blue);
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-block h1 span {
+            color: var(--accent-red);
+        }
+
+        .logo-block p {
+            font-size: 11px;
+            color: #64748B;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: color 0.2s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent-red);
+        }
+
+        /* Top Ticker Bar (Urja Sanchar Live Data Layout) */
+        .live-ticker-bar {
+            background-color: var(--primary-blue);
+            color: var(--pure-white);
+            padding: 10px 20px;
+            font-size: 13px;
+        }
+
+        .ticker-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .ticker-item span {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        /* Urja Promotional Showcase Box */
+        .showcase-banner {
+            background: linear-gradient(135deg, #020C1B 0%, var(--primary-blue) 100%);
+            color: var(--pure-white);
+            padding: 45px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-red);
+        }
+
+        .showcase-inner {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .showcase-inner h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .showcase-inner p {
+            font-size: 15px;
+            opacity: 0.85;
+        }
+
+        /* Two Column News & Data Setup */
+        .portal-layout {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .portal-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Section Block Headings */
+        .block-title {
+            font-size: 18px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-red);
+            padding-left: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* News Cards (Urja Sanchar Style) */
+        .news-card {
+            background-color: var(--pure-white);
+            border: 1px solid var(--border-muted);
+            border-radius: 6px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: border-color 0.2s ease;
+        }
+
+        .news-card:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .news-card .meta {
+            font-size: 12px;
+            color: var(--accent-red);
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .news-card h3 {
+            font-size: 19px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .news-card p {
+            font-size: 14.5px;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .news-card .source-tag {
+            display: inline-block;
+            background-color: var(--light-slate);
+            color: var(--primary-blue);
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        /* Data Sidebar Cards */
+        .data-panel {
+            background-color: var(--pure-white);
+            border: 1px solid var(--border-muted);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin-top: 10px;
+        }
+
+        .grid-table th {
+            background-color: var(--light-slate);
+            color: var(--primary-blue);
+            padding: 8px 10px;
+            font-weight: 600;
+            text-align: left;
+            border-bottom: 2px solid var(--border-muted);
+        }
+
+        .grid-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .grid-table tr:hover {
+            background-color: #F8FAFC;
+        }
+
+        .bold-metric {
+            font-weight: bold;
+            color: var(--accent-red);
+            text-align: right;
+        }
+
+        /* Clean Corporate Footer */
+        footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 40px 20px;
+            border-top: 4px solid var(--accent-red);
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-col h4 {
+            color: var(--pure-white);
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--primary-blue);
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .footer-col p {
+            line-height: 1.6;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            max-width: 1200px;
+            margin: 35px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            font-size: 12px;
+            color: #64748B;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Portal Branding Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-block">
+                <h1>Nepal Urja<span>Pulse</span></h1>
+                <p>National Renewable Energy News & Analytics</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home Feed</a></li>
+                    <li><a href="#">Hydropower Updates</a></li>
+                    <li><a href="#">Solar & Wind</a></li>
+                    <li><a href="#">NEA/DoED Bulletins</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Urja Sanchar Live Data Ticker -->
+    <div class="live-ticker-bar">
+        <div class="ticker-container">
+            <div class="ticker-item">NEA Generation: <span>8,942 MWh</span></div>
+            <div class="ticker-item">Private IPPs Output: <span>16,334 MWh</span></div>
+            <div class="ticker-item">National Peak Load: <span>2,727 MW</span></div>
+            <div class="ticker-item">Cross-Border Trading: <span>Active Export</span></div>
+        </div>
+    </div>
+
+    <!-- Promotional Section Banner -->
+    <section class="showcase-banner">
+        <div class="showcase-inner">
+            <h2>Tracking Nepal's Renewable Energy Revolution</h2>
+            <p>Your verified interface for grid metrics, infrastructure policy adjustments, and commercial generation developments directly referenceable to official industry records.</p>
+        </div>
+    </section>
+
+    <!-- Content Columns Grid -->
+    <div class="portal-layout">
+        
+        <!-- Left News Feed -->
+        <section>
+            <div class="block-title">Latest Infrastructure News</div>
+
+            <div class="news-card">
+                <div class="meta">June 2026 • Policy Directive</div>
+                <h3>Proposed "Sunset Law" to Streamline Transmission Line Execution</h3>
+                <p>The Ministry of Energy is structuring the Development Project Management Bill to ease forest land acquisition, tree clearance caps, and right-of-way disputes for priority corridors over the next decade.</p>
+                <span class="source-tag">DoED Compliance Status</span>
+            </div>
+
+            <div class="news-card">
+                <div class="meta">May 2026 • Power Purchase Agreements</div>
+                <h3>NEA to Prioritize Local Control Policies in Solar Energy PPAs</h3>
+                <p>New guidelines indicate a preference for solar power purchase pathways featuring a minimum of 51 percent domestic corporate equity ownership. Over 800 MW of solar capacity bids have recorded flat tariffs balancing around NPR 4.99 to 6.00 per unit.</p>
+                <span class="source-tag">NEA Grid Directive</span>
+            </div>
+
+            <div class="news-card">
+                <div class="meta">Recent • Market Expansion</div>
+                <h3>Trilateral Framework Approved for 40 MW Hydro Export to Bangladesh</h3>
+                <p>The trilateral electricity transmission agreement linking the Nepal Electricity Authority, Indian nodal entities, and the Bangladesh Power Development Board clears final operational tracking checks.</p>
+                <span class="source-tag">Cross-Border Bulletin</span>
+            </div>
+        </section>
+
+        <!-- Right Side Data Tables -->
+        <aside>
+            <div class="block-title">Top Grid Assets</div>
+            
+            <!-- Table 1 -->
+            <div class="data-panel">
+                <h4 style="color: var(--primary-blue); font-size: 14px; margin-bottom: 8px;">Top 5 Hydropower Plants</h4>
+                <table class="grid-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th style="text-align: right">Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Upper Tamakoshi</td>
+                            <td class="bold-metric">456 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Kaligandaki A</td>
+                            <td class="bold-metric">144 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Rasuwagadhi</td>
+                            <td class="bold-metric">111 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Solukhola Dudhkoshi</td>
+                            <td class="bold-metric">86 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Likhu - 1</td>
+                            <td class="bold-metric">77 MW</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table 2 -->
+            <div class="data-panel">
+                <h4 style="color: var(--primary-blue); font-size: 14px; margin-bottom: 8px;">Small Scale Assets (&lt; 5 MW)</h4>
+                <table class="grid-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th style="text-align: right">Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lower Chirkhuwa</td>
+                            <td class="bold-metric">4.06 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Middle Midim</td>
+                            <td class="bold-metric">4.80 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Piluwa Khola</td>
+                            <td class="bold-metric">3.00 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Sunkoshi Small</td>
+                            <td class="bold-metric">2.60 MW</td>
+                        </tr>
+                        <tr>
+                            <td>Panauti Station</td>
+                            <td class="bold-metric">2.40 MW</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Official Footer Area -->
+    <footer>
+        <div class="footer-grid">
+            
+            <!-- Column 1: About -->
+            <div class="footer-col">
+                <h4>Nepal Urja Pulse</h4>
+                <p>An english tracking repository covering high-capacity national grids, run-of-river installations, and structural policy frameworks across Nepal's clean energy ecosystems.</p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4>Verified Resource Links</h4>
+                <ul>
+                    <li>• Department of Electricity Development (DoED)</li>
+                    <li>• Nepal Electricity Authority (NEA)</li>
+                    <li>• Independent Power Producers' Association, Nepal</li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact Info -->
+            <div class="footer-col">
+                <h4>Official Information Desk</h4>
+                <ul>
+                    <li style="color: var(--pure-white);"><strong>Location:</strong> Kathmandu, Nepal</li>
+                    <li style="color: var(--pure-white);"><strong>Official Contact:</strong> +977 9861245706</li>
+                    <li style="color: var(--pure-white);"><strong>Official Email:</strong> nepalhydropulse@gmail.com</li>
+                </ul>
+            </div>
+
+        </div>
+        
+        <div class="footer-bottom">
+            &copy; 2026 Nepal Urja Pulse Portal. Engineered with layout inspiration from digital energy publications.
+        </div>
+    </footer>
+
+</body>
+</html>
